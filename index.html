@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>研究生精神体测试</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__logo" aria-hidden="true"></div>
+          <div class="brand__title">
+            <div class="brand__name">研究生精神体测试</div>
+            <div class="brand__sub">8 题测出你的研究生动物塑</div>
+          </div>
+        </div>
+        <button class="ghost-button" id="aboutBtn" type="button">依据说明</button>
+      </header>
+
+      <section class="panel" id="startPanel" aria-labelledby="startTitle">
+        <h1 class="panel__title" id="startTitle">测测你的研究生精神体</h1>
+        <p class="panel__desc">
+          这是一份轻量的性格与习惯倾向测验：用常见心理学构念（如大五、时间观、应对方式、拖延动机）来映射到“研究生精神体”。
+        </p>
+        <div class="panel__cta">
+          <button class="primary-button" id="startBtn" type="button">开始答题</button>
+          <button class="secondary-button" id="resumeBtn" type="button" hidden>继续上次</button>
+        </div>
+        <div class="panel__fineprint">
+          结果仅供娱乐与自我观察，不是心理诊断；你随时可以重测。
+        </div>
+      </section>
+
+      <section class="panel" id="quizPanel" hidden>
+        <div class="progress" aria-label="答题进度">
+          <div class="progress__meta">
+            <div class="progress__label" id="progressLabel">第 1 题 / 8 题</div>
+            <div class="progress__pct" id="progressPct">12%</div>
+          </div>
+          <div class="progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress__fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <article class="card" id="questionCard" aria-live="polite">
+          <div class="card__kicker" id="questionKicker">问题</div>
+          <h2 class="card__title" id="questionTitle">-</h2>
+          <p class="card__basis" id="questionBasis">依据：-</p>
+          <div class="answers" id="answers"></div>
+          <div class="card__footer">
+            <button class="ghost-button" id="backBtn" type="button">上一题</button>
+            <button class="ghost-button" id="restartBtn" type="button">重来</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="resultPanel" hidden aria-labelledby="resultTitle">
+        <h2 class="panel__title" id="resultTitle">你的研究生精神体是：</h2>
+        <article class="result">
+          <div class="result__art" id="resultArt" aria-hidden="true"></div>
+          <div class="result__body">
+            <div class="result__name" id="resultName">-</div>
+            <div class="result__tagline" id="resultTagline">-</div>
+            <div class="result__explain" id="resultExplain"></div>
+            <div class="result__tips" id="resultTips"></div>
+            <div class="result__actions">
+              <button class="primary-button" id="shareBtn" type="button">分享结果</button>
+              <button class="secondary-button" id="copyBtn" type="button">复制链接</button>
+              <button class="ghost-button" id="againBtn" type="button">再测一次</button>
+            </div>
+          </div>
+        </article>
+        <div class="panel__fineprint" id="resultFineprint"></div>
+      </section>
+
+      <dialog class="dialog" id="aboutDialog">
+        <form method="dialog" class="dialog__sheet">
+          <div class="dialog__header">
+            <div class="dialog__title">依据说明（简版）</div>
+            <button class="icon-button" value="cancel" aria-label="关闭" type="submit">×</button>
+          </div>
+          <div class="dialog__content">
+            <ul class="bullets">
+              <li>大五人格：尽责性/外向性/开放性等与学习投入、计划执行和合作偏好有关。</li>
+              <li>时间观与拖延：时间动机理论（Temporal Motivation Theory）解释“紧迫感”与行动的关系。</li>
+              <li>应对方式：问题导向/情绪导向应对会影响压力下的策略选择。</li>
+              <li>昼夜节律：晨型/夜型影响学习效率窗口与作息稳定度。</li>
+              <li>完美主义：适应性与非适应性完美主义在论文写作中呈现不同的“卡壳方式”。</li>
+            </ul>
+            <div class="dialog__note">
+              本测验将这些倾向映射为“精神体动物塑”用于自我观察；并非临床量表，也不提供诊断结论。
+            </div>
+          </div>
+          <div class="dialog__footer">
+            <button class="primary-button" type="submit">知道了</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+
+    <script defer src="./app.js"></script>
+  </body>
+</html>
